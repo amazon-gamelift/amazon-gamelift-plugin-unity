@@ -219,7 +219,9 @@ Resources:
                   - logs:CreateLogStream
                   - logs:CreateLogGroup
                   - logs:PutRetentionPolicy
-                Resource: !Sub 'arn:aws:logs:*:${AWS::AccountId}:log-group:*:log-stream:*'
+                Resource:
+                  - !Sub 'arn:aws:logs:*:${AWS::AccountId}:log-group:*:log-stream:*'
+                  - !Sub 'arn:aws:logs:*:${AWS::AccountId}:log-group:*'
   UserPool:
     Type: "AWS::Cognito::UserPool"
     Properties:
@@ -411,7 +413,7 @@ Resources:
         Key: !Ref BuildS3KeyParameter
         RoleArn: !GetAtt BuildAccessRole.Arn
       Version: !Ref BuildVersionParameter
-      ServerSdkVersion: 5.5.2
+      ServerSdkVersion: 5.5.3
 
   FleetResource:
     Type: "AWS::GameLift::Fleet"
