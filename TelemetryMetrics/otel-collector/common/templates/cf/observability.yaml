@@ -117,7 +117,9 @@ Resources:
                   - logs:CreateLogStream
                   - logs:CreateLogGroup
                   - logs:PutRetentionPolicy
-                Resource: !Sub 'arn:aws:logs:*:${AWS::AccountId}:log-group:*:log-stream:*'
+                Resource:
+                  - !Sub 'arn:aws:logs:*:${AWS::AccountId}:log-group:*:log-stream:*'
+                  - !Sub 'arn:aws:logs:*:${AWS::AccountId}:log-group:*'
       ManagedPolicyArns:
         - arn:aws:iam::aws:policy/GameLiftContainerFleetPolicy
 
