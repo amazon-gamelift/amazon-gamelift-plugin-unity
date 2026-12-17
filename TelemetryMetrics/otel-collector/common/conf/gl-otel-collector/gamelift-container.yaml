@@ -16,7 +16,7 @@ processors:
       # See https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/resourcedetectionprocessor/internal/aws/ecs/documentation.md
       resource_attributes:
         cloud.account.id:
-          enabled: false
+          enabled: true
         cloud.availability_zone:
           enabled: false
         cloud.platform:
@@ -60,5 +60,5 @@ service:
         - attributes/fleetid
       exporters:
         - prometheusremotewrite
-        # Enable the below section to send metrics to AWS CloudWatch.
+        # Enable the below section to send metrics to Amazon CloudWatch.
         # - awsemf

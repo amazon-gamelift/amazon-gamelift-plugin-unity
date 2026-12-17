@@ -154,6 +154,16 @@ set -a
 source otel-collector/$DEPLOYMENT_MODE/.env
 set +a
 
+# Amazon Managed Service for Prometheus is not available in Amazon Web Services China Regions, so fail early instead of
+# producing a build whose collector cannot export metrics.
+# With an empty endpoint, the prometheusremotewrite exporter fails at collector startup, so the metrics
+# pipeline must use awsemf instead. Commented-out lines are ignored.
+METRICS_CONFIG="otel-collector/common/conf/gl-otel-collector/gamelift-$DEPLOYMENT_MODE.yaml"
+if [[ "$REGION" == cn-* ]] && { [[ -n "${AMP_REMOTE_WRITE_ENDPOINT//[[:space:]]/}" ]] || grep -Eq '^[^#]*prometheusremotewrite' "$METRICS_CONFIG"; }; then
+  echo "ERROR: Amazon Managed Service for Prometheus and Amazon Managed Grafana are not available in Amazon Web Services China Regions (cn-north-1, cn-northwest-1). Use Amazon CloudWatch: set the metrics pipeline exporters to [awsemf] in gamelift-ec2.yaml or gamelift-container.yaml and leave AMP_REMOTE_WRITE_ENDPOINT empty. See the 'Amazon Web Services China Regions' section in METRICS.md." >&2
+  exit 1
+fi
+
 # Clean up old out folder
 echo "Preparing the out folder..."
 rm -rf out

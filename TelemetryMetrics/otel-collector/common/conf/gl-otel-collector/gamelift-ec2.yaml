@@ -80,5 +80,5 @@ service:
         - attributes/fleetid
       exporters:
         - prometheusremotewrite
-        # Enable the below section to send metrics to AWS CloudWatch.
+        # Enable the below section to send metrics to Amazon CloudWatch.
         # - awsemf

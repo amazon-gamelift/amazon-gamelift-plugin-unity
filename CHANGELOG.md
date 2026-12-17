@@ -1,5 +1,9 @@
 CHANGELOG
 
+# 3.3.4 (12/17/2026)
+- Adds support for the Amazon Web Services China Regions to the OpenTelemetry collector CloudFormation template and dashboards used to publish telemetry metrics.
+- Updates the server SDK to version 5.5.4.
+
 # 3.3.3 (12/04/2026)
 - Includes security improvements to the Dockerfile for the OpenTelemetry collector container used to publish telemetry metrics.
 - Updates the CloudWatch Logs permissions in the OpenTelemetry collector CloudFormation template to include log group ARNs.
