@@ -3,6 +3,18 @@
 
 $ErrorActionPreference = 'Stop'
 
+# Amazon Managed Service for Prometheus is not available in Amazon Web Services China Regions. Fail the install so the
+# problem surfaces during fleet creation rather than as a collector that cannot export metrics.
+# This runs before Assert-Admin so the failure is reported by the original (non-elevated) process.
+# With an empty endpoint, the prometheusremotewrite exporter fails at collector startup, so the metrics
+# pipeline must use awsemf instead. Commented-out lines are ignored.
+$targetMetricsConfig = 'C:\Game\conf\gl-otel-collector\gamelift-ec2.yaml'
+$usesPrometheusRemoteWrite = (Test-Path -LiteralPath $targetMetricsConfig) -and [bool](Select-String -LiteralPath $targetMetricsConfig -Pattern '^[^#]*prometheusremotewrite' -CaseSensitive -Quiet)
+if ('{{REGION_VAR}}'.StartsWith('cn-', [System.StringComparison]::Ordinal) -and (-not [string]::IsNullOrWhiteSpace('{{AMP_REMOTE_WRITE_ENDPOINT_VAR}}') -or $usesPrometheusRemoteWrite)) {
+    Write-Host "ERROR: Amazon Managed Service for Prometheus and Amazon Managed Grafana are not available in Amazon Web Services China Regions (cn-north-1, cn-northwest-1). Use Amazon CloudWatch: set the metrics pipeline exporters to [awsemf] in gamelift-ec2.yaml and leave AMP_REMOTE_WRITE_ENDPOINT empty. See the 'Amazon Web Services China Regions' section in METRICS.md." -ForegroundColor Red
+    exit 1
+}
+
 function Assert-Admin {
     $id = [Security.Principal.WindowsIdentity]::GetCurrent()
     $p = New-Object Security.Principal.WindowsPrincipal($id)

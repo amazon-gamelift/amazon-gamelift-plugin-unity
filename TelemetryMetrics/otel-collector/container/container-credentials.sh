@@ -12,12 +12,12 @@ CRED_DIR="$(dirname "$AWS_SHARED_CREDENTIALS_FILE")"
 CRED_FILE="$AWS_SHARED_CREDENTIALS_FILE"
 
 if [ ! -d "$CRED_DIR" ]; then
-    echo "Creating AWS credentials directory"
+    echo "Creating Amazon Web Services credentials directory"
     mkdir -p "$CRED_DIR"
 fi
 
 while true; do
-    echo "Fetching AWS credentials from IMDS"
+    echo "Fetching Amazon Web Services credentials from IMDS"
     CREDS_JSON=$(curl -s http://169.254.170.2${AWS_CONTAINER_CREDENTIALS_RELATIVE_URI})
     ACCESS_KEY=$(echo "$CREDS_JSON" | grep -oP '"AccessKeyId"\s*:\s*"\K[^"]+')
     SECRET_KEY=$(echo "$CREDS_JSON" | grep -oP '"SecretAccessKey"\s*:\s*"\K[^"]+')

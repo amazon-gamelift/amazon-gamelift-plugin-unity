@@ -6,7 +6,7 @@
 # This file should be loaded alongside deployment-specific configs
 
 extensions:
-  # No explicit support for AWS Key ID and Secret so
+  # No explicit support for Amazon Web Services Key ID and Secret so
   # must be passed implicitly to the SDK by env vars.
   newsigv4:
     region: ${env:REGION}
