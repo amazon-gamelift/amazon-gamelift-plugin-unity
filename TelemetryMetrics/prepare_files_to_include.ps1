@@ -142,6 +142,17 @@ if ((Get-Content $envFilePath -Raw) -match 'UUID_HERE') {
     Write-Warning "$envFilePath file contains UUID_HERE. Please set a valid UUID for metrics"
 }
 
+# Amazon Managed Service for Prometheus is not available in Amazon Web Services China Regions, so fail early instead of
+# producing a build whose collector cannot export metrics.
+# With an empty endpoint, the prometheusremotewrite exporter fails at collector startup, so the metrics
+# pipeline must use awsemf instead. Commented-out lines are ignored.
+$metricsConfig = "otel-collector/common/conf/gl-otel-collector/gamelift-$($env:DEPLOYMENT_MODE).yaml"
+$usesPrometheusRemoteWrite = (Test-Path -LiteralPath $metricsConfig) -and [bool](Select-String -LiteralPath $metricsConfig -Pattern '^[^#]*prometheusremotewrite' -CaseSensitive -Quiet)
+if ("$env:REGION".StartsWith('cn-', [System.StringComparison]::Ordinal) -and (-not [string]::IsNullOrWhiteSpace($env:AMP_REMOTE_WRITE_ENDPOINT) -or $usesPrometheusRemoteWrite)) {
+    Write-Host "ERROR: Amazon Managed Service for Prometheus and Amazon Managed Grafana are not available in Amazon Web Services China Regions (cn-north-1, cn-northwest-1). Use Amazon CloudWatch: set the metrics pipeline exporters to [awsemf] in gamelift-ec2.yaml or gamelift-container.yaml and leave AMP_REMOTE_WRITE_ENDPOINT empty. See the 'Amazon Web Services China Regions' section in METRICS.md." -ForegroundColor Red
+    exit 1
+}
+
 # Clean up old out folder and recreate
 Write-Host "Preparing the out folder..."
 if (Test-Path 'out') { Remove-Item -Recurse -Force 'out' }

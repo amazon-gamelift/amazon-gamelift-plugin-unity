@@ -1917,7 +1917,7 @@
               "session_id": "Game Session ID",
               "process_pid": "Process PID",
               "host_id": "Compute Name (Instance ID)",
-              "cloud_region": "Location (AWS Region)"
+              "cloud_region": "Location (Amazon Web Services Region)"
             }
           }
         }

@@ -1612,7 +1612,7 @@
             "properties": [
               {
                 "id": "displayName",
-                "value": "Location (AWS Region)"
+                "value": "Location (Amazon Web Services Region)"
               },
               {
                 "id": "custom.width",

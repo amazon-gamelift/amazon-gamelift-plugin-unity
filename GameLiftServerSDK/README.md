@@ -30,7 +30,7 @@ The Amazon GameLift Servers SDK for Unity is compatible with officially supporte
 
 ### Alternate Option: Customize Unity Package (Download DLLs using NuGet CLI)
 1. Unpack the provided Amazon GameLift Servers SDK for Unity `com.amazonaws.gameliftserver.sdk-<version>.tgz` file.
-2. Open `package/packages.json` in a text editor and reduce the scoped registry `dependencies` list to:
+2. Open `package/package.json` in a text editor and reduce the scoped registry `dependencies` list to:
     ```json
     "dependencies": {
         "com.unity.nuget.newtonsoft-json": "3.2.1"
@@ -194,7 +194,7 @@ public class ServerSDKManualTest : MonoBehaviour
 
 ## Metrics
 
-This telemetry metrics solution enables the feature to collect and ship telemetry metrics from your game servers hosted on Amazon GameLift Servers to AWS services for monitoring and observability. For detailed setup and usage instructions, see [METRICS.md](../TelemetryMetrics/METRICS.md).
+This telemetry metrics solution enables the feature to collect and ship telemetry metrics from your game servers hosted on Amazon GameLift Servers to Amazon Web Services services for monitoring and observability. For detailed setup and usage instructions, see [METRICS.md](../TelemetryMetrics/METRICS.md).
 
 You can enable server metrics (performance, players/sessions, memory, and network) by adding `GameLiftMetricsProcessor` to a scene and creating a `GameLiftMetricsSettings` asset. For setup and full details, see:
 

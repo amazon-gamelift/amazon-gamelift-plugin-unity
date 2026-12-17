@@ -11,7 +11,7 @@
     - [Step 2.1: Enable IAM Identity Center](#step-21-enable-iam-identity-center)
     - [Step 2.2: Deploy CloudFormation Stack](#step-22-deploy-cloudformation-stack)
       - [Option 1: CloudFormation Console Deployment](#option-1-cloudformation-console-deployment)
-      - [Option 2: AWS CLI Deployment](#option-2-aws-cli-deployment)
+      - [Option 2: Amazon Web Services CLI Deployment](#option-2-amazon-web-services-cli-deployment)
   - [Step 3: Retrieve Configuration Information](#step-3-retrieve-configuration-information)
     - [Step 3.1: Amazon Prometheus Remote Write URL](#step-31-amazon-prometheus-remote-write-url)
     - [Step 3.2: Fleet Role ARN](#step-32-fleet-role-arn)
@@ -21,11 +21,12 @@
   - [Step 5: Build and Package Your Game Server](#step-5-build-and-package-your-game-server)
     - [Step 5.1: Managed EC2 Fleets](#step-51-managed-ec2-fleets)
     - [Step 5.2: Managed Container Fleets](#step-52-managed-container-fleets)
-  - [Step 6 - Create an AWS Identity Center User](#step-6---create-an-aws-identity-center-user)
+  - [Step 6 - Create an Amazon Web Services Identity Center User](#step-6---create-an-amazon-web-services-identity-center-user)
   - [Step 7 - Configure Amazon Grafana](#step-7---configure-amazon-grafana)
     - [Step 7.1 - Link Amazon Grafana Users](#step-71---link-amazon-grafana-users)
     - [Step 7.2 - Configure Amazon Grafana Data Sources](#step-72---configure-amazon-grafana-data-sources)
     - [Step 7.3 - Import Amazon Grafana Dashboards](#step-73---import-amazon-grafana-dashboards)
+  - [Amazon Web Services China Regions](#amazon-web-services-china-regions)
   - [What's Next](#whats-next)
 - [Appendix](#appendix)
   - [Container Deployment Files Explanation](#container-deployment-files-explanation)
@@ -63,9 +64,9 @@ This guide provides step-by-step instructions for infrastructure configuration, 
 
 Ensure you have the following requirements before proceeding:
 
-1. **AWS Account**: An AWS account configured for Amazon GameLift Servers. Follow the [setup documentation](https://docs.aws.amazon.com/gamelift/latest/developerguide/setting-up-aws-login.html) to configure your account properly.
-2. **AWS CLI**: The [AWS Command Line Interface](https://aws.amazon.com/cli/) installed and configured.
-3. **Target Region**: Identify the AWS region where you plan to deploy your resources.
+1. **Amazon Web Services Account**: An Amazon Web Services account configured for Amazon GameLift Servers. Follow the [setup documentation](https://docs.aws.amazon.com/gamelift/latest/developerguide/setting-up-aws-login.html) to configure your account properly.
+2. **Amazon Web Services CLI**: The [Amazon Web Services Command Line Interface](https://aws.amazon.com/cli/) installed and configured.
+3. **Target Region**: Identify the Amazon Web Services region where you plan to deploy your resources.
 
 
 # Setup & Deployment Workflow
@@ -137,22 +138,22 @@ Please follow steps in [CUSTOM_METRICS.md](CUSTOM_METRICS.md) guide to add custo
 
 ### Step 2.1: Enable IAM Identity Center
 
-Before deploying the CloudFormation stack, enable AWS IAM Identity Center:
+Before deploying the CloudFormation stack, enable Amazon Web Services IAM Identity Center:
 
-1. In the AWS Console, go to **IAM Identity Center** and click **Enable**.
+1. In the Amazon Web Services Console, go to **IAM Identity Center** and click **Enable**.
 2. Confirm your Account ID and Region, then click **Enable** again.
 
 > **Important:** Enable IAM Identity Center in the same region where you plan to deploy the CloudFormation stack.
 
 ### Step 2.2: Deploy CloudFormation Stack
 
-Deploy the [provided CloudFormation template](otel-collector/common/templates/cf/observability.yaml) to create the necessary AWS infrastructure. This stack provisions:
+Deploy the [provided CloudFormation template](otel-collector/common/templates/cf/observability.yaml) to create the necessary Amazon Web Services infrastructure. This stack provisions:
 
 - Amazon Managed Prometheus workspace
 - Amazon Managed Grafana workspace
 - Required IAM roles and policies
 
-You can deploy the stack using either the [CloudFormation console](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-create-stack.html) or the [AWS CLI](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/service_code_examples.html#create-stack-sdk).
+You can deploy the stack using either the [CloudFormation console](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-create-stack.html) or the [Amazon Web Services CLI](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/service_code_examples.html#create-stack-sdk).
 
 #### Template Parameters
 
@@ -160,12 +161,12 @@ The CloudFormation template accepts the following configurable parameters:
 
 - **WorkspaceName**: Name for the Amazon Grafana and Amazon Prometheus workspaces. Must be unique within the stack.
 - **EnvironmentTag**: Environment identifier tag for created resources (e.g., `dev`, `staging`, `production`).
-- **AuthenticationProviders**: [Authentication method](https://docs.aws.amazon.com/grafana/latest/userguide/getting-started-with-AMG.html#AMG-getting-started-workspace-authentication) for Amazon Grafana. Choose `SAML` if you have an existing SAML 2.0 identity provider, or `AWS_SSO` (default) to manage users through [AWS Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html).
+- **AuthenticationProviders**: [Authentication method](https://docs.aws.amazon.com/grafana/latest/userguide/getting-started-with-AMG.html#AMG-getting-started-workspace-authentication) for Amazon Grafana. Choose `SAML` if you have an existing SAML 2.0 identity provider, or `AWS_SSO` (default) to manage users through [Amazon Web Services Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html).
 
 #### Option 1: CloudFormation Console Deployment
 
-1. Navigate to **CloudFormation** in the AWS Management Console
-2. Select your target AWS Region from the top navigation bar
+1. Navigate to **CloudFormation** in the Amazon Web Services Management Console
+2. Select your target Amazon Web Services Region from the top navigation bar
 3. Choose **Create stack** > **With new resources (standard)**
 4. Select **Choose an existing template** > **Upload a template file**
 5. Click **Choose file** and upload the [`observability.yaml`](otel-collector/common/templates/cf/observability.yaml) file
@@ -175,7 +176,7 @@ The CloudFormation template accepts the following configurable parameters:
 9. Under **Capabilities**, acknowledge that the template creates IAM resources
 10. Click **Next**, review the configuration, and click **Submit** to deploy
 
-#### Option 2: AWS CLI Deployment
+#### Option 2: Amazon Web Services CLI Deployment
 
 1. Open a terminal and navigate to the repository root directory
 2. Execute the following command, replacing the placeholder values:
@@ -195,7 +196,7 @@ aws cloudformation create-stack \
 > refer to the [Appendix](#iam-policy-for-cloudformation-service-role) for required policy configurations.
 
 > **Important:** The CloudFormation template includes predefined Amazon CloudWatch dashboards. Since CloudWatch dashboard names must be globally unique
-> within an AWS account, this stack can only be deployed **once per AWS account**.
+> within an Amazon Web Services account, this stack can only be deployed **once per Amazon Web Services account**.
 
 
 ## Step 3: Retrieve Configuration Information
@@ -206,7 +207,7 @@ After successful stack deployment, collect the following required configuration 
 
 The OTEL Collector requires the Remote Write URL to connect to Amazon Managed Prometheus:
 
-1. Navigate to **Amazon Prometheus** in the AWS Management Console
+1. Navigate to **Amazon Prometheus** in the Amazon Web Services Management Console
 2. Select the region where your workspace was created
 3. Click **All workspaces** in the left navigation panel
 4. Select the **Workspace ID** of your newly created workspace
@@ -220,7 +221,7 @@ If you are using the `GameLiftPlugin` to deploy your game server build, you can 
 
 Otherwise if you are using the `GameLiftServerSDK`, retrieve the IAM role ARN required for fleet creation:
 
-1. Navigate to **IAM** in the AWS Management Console
+1. Navigate to **IAM** in the Amazon Web Services Management Console
 2. Click **Roles** in the left navigation menu
 3. Search for `GameLiftFleetRole` (created by the CloudFormation stack)
 4. Remember the role name and ARN - this will be needed when creating fleets
@@ -233,10 +234,10 @@ Locate the `.env` file in either the [`otel-collector/container`](otel-collector
 Note that this file may be hidden by your operating system - use `ls -al` on Mac/Linux or enable hidden file viewing on Windows.
 
 Open the appropriate `.env` file and configure the following values with the information collected in Step 3:
-- `AWS_REGION`: Your target AWS region
+- `REGION`: Your target Amazon Web Services region
 - `AMP_REMOTE_WRITE_ENDPOINT`: The Amazon Prometheus Remote Write URL
 
-> **Note:** For container deployments, the `.env` file also includes `AWS_PROFILE` and `AWS_SHARED_CREDENTIALS_FILE`. These specify the AWS profile name
+> **Note:** For container deployments, the `.env` file also includes `AWS_PROFILE` and `AWS_SHARED_CREDENTIALS_FILE`. These specify the Amazon Web Services profile name
 > and the location for storing fleet credentials. These values are predefined and it's not necessary to change them unless you have specific requirements.
 
 ### Step 4.2: Generate Deployment Files
@@ -447,9 +448,9 @@ Otherwise if you are using `GameLiftServerSDK`:
     > **Important:** When creating the fleet, under the Access and logging panel, use the IAM role drop-down to select the role you created in Step 2.
 
 
-## Step 6 - Create an AWS Identity Center User
+## Step 6 - Create an Amazon Web Services Identity Center User
 
-This project uses AWS IAM Identity Center (AWS SSO) for identity and access management. Follow these steps to [create a user](https://docs.aws.amazon.com/singlesignon/latest/userguide/addusers.html) on your AWS account:
+This project uses Amazon Web Services IAM Identity Center (Amazon Web Services SSO) for identity and access management. Follow these steps to [create a user](https://docs.aws.amazon.com/singlesignon/latest/userguide/addusers.html) on your Amazon Web Services account:
 
 > **Important:** The user must be created in the same region where your CloudFormation Stack was deployed in Step 2.
 
@@ -458,8 +459,8 @@ This project uses AWS IAM Identity Center (AWS SSO) for identity and access mana
 3. Check your email to confirm the user’s password and complete registration.
 4. In the IAM Identity Center console, go to **Permission sets** and click **Create permission set**.
 5. Select a managed policy to define the user’s access level. You may optionally configure advanced settings, then create the permission set.
-6. In the IAM Identity Center console, navigate to the **AWS accounts** section.
-7. Choose the AWS Account you want to grant access to, then click **Assign users or groups**.
+6. In the IAM Identity Center console, navigate to the **Amazon Web Services accounts** section.
+7. Choose the Amazon Web Services Account you want to grant access to, then click **Assign users or groups**.
 8. Select the user you just created and click next.
 9. Choose the permission set you created earlier and click next.
 10. Click Submit and wait for configuration to complete.
@@ -475,9 +476,9 @@ Once the CloudFormation template has completed successfully, a new Amazon Manage
 To assign admin access to your Amazon Grafana workspace:
 
 1. Use the IAM Identity Center user you created in Step 6.
-2. In the AWS Console, navigate to **Amazon Grafana**.
+2. In the Amazon Web Services Console, navigate to **Amazon Grafana**.
 3. Click on your workspace name (not the URL).
-4. Under the **Authentication** tab, click **Assign new user or group** under the **AWS IAM Identity Center** section.
+4. Under the **Authentication** tab, click **Assign new user or group** under the **Amazon Web Services IAM Identity Center** section.
 5. Follow the [official documentation](https://docs.aws.amazon.com/grafana/latest/userguide/AMG-manage-users-and-groups-AMG.html) to add the user and **assign Admin permissions to the user**.
 > **Important:** Before proceeding, double check that you have granted **Admin permissions** to the user,
 > otherwise you will have trouble configuring and viewing Grafana dashboards.
@@ -488,10 +489,10 @@ To enable metrics visualization, you must configure CloudWatch and Amazon Manage
 
 1. Open **Amazon Grafana** and click on your workspace URL.
 2. Log into Amazon Grafana using the admin user from Step 7.1.
-3. From the left-hand menu, go to **Apps > AWS Data Sources**.
+3. From the left-hand menu, go to **Apps > Amazon Web Services Data Sources**.
 4. Click the **Data sources** tab.
 5. Under **Service**, choose **CloudWatch**.
-6. Select the AWS region where you deployed the CloudFormation stack from the **Region(s)** drop down.
+6. Select the Amazon Web Services region where you deployed the CloudFormation stack from the **Region(s)** drop down.
 7. Tick the checkbox next to that region.
 8. Click **Add 1 data source**.
 9. Repeat steps 5 to 8, this time selecting **Amazon Managed Service for Prometheus**.
@@ -505,7 +506,7 @@ Template dashboards are available in the [templates/grafana](otel-collector/comm
 See the [Appendix](#amazon-grafana-dashboards) for more details about these dashboards.
 You can import them into your Amazon Grafana workspace using the following steps:
 
-1. Go to **Amazon Grafana** in the AWS Console.
+1. Go to **Amazon Grafana** in the Amazon Web Services Console.
 2. Click your workspace URL to open Amazon Grafana.
 3. Log in using your IAM Identity Center credentials.
 4. From the left-hand menu, go to **Dashboards > New > Import**.
@@ -519,6 +520,33 @@ You can import them into your Amazon Grafana workspace using the following steps
 Once the dashboard is imported and data sources are mapped, you can view real-time server metrics collected
 from your Amazon GameLift Servers fleet.
 
+## Amazon Web Services China Regions
+
+Amazon Managed Service for Prometheus and Amazon Managed Grafana are not available in the Amazon Web Services China Regions (`cn-north-1`
+and `cn-northwest-1`). In these Regions, send metrics to Amazon CloudWatch with the `awsemf` exporter. Follow the main workflow with these changes:
+
+1. Skip [Step 2.1](#step-21-enable-iam-identity-center). Deploy the `observability.yaml` CloudFormation template as described in [Step 2.2](#step-22-deploy-cloudformation-stack).
+   In the Amazon Web Services China Regions, the stack creates only the fleet IAM role and the Amazon CloudWatch dashboards. It does not
+   create the Amazon Managed Service for Prometheus and Amazon Managed Grafana workspaces. Skip
+   [Step 3.1](#step-31-amazon-prometheus-remote-write-url), and get the fleet role ARN as described in [Step 3.2](#step-32-fleet-role-arn).
+2. In the `.env` file ([Step 4.1](#step-41-configure-environment-variables)), set `REGION` to `cn-north-1` or `cn-northwest-1`
+   and leave `AMP_REMOTE_WRITE_ENDPOINT` empty.
+3. Before you run the script in [Step 4.2](#step-42-generate-deployment-files), edit `gamelift-ec2.yaml` or `gamelift-container.yaml` in
+   `telemetry-metrics/otel-collector/common/conf/gl-otel-collector/`. In the `metrics` pipeline, replace `- prometheusremotewrite` with
+   `- awsemf`, as shown below. If the pipeline still lists `prometheusremotewrite`, the script stops with an error.
+
+    ```yaml
+          exporters:
+            - awsemf
+    ```
+
+4. In [Step 5](#step-5-build-and-package-your-game-server), use the fleet role from item 1. For managed EC2 fleets,
+   enable **Generate a shared credentials file**. For managed container fleets, the Amazon ECR registry host is
+   `<account-id>.dkr.ecr.<region>.amazonaws.com.cn`.
+5. Skip [Step 6](#step-6---create-an-amazon-web-services-identity-center-user) and [Step 7](#step-7---configure-amazon-grafana).
+   View the metrics in Amazon CloudWatch, in the `GameLiftGameServers` namespace. The collector writes them to the
+   `/metrics/GameLiftGameServers` log group.
+
 ## What's Next
 After following the step-by-step workflow, you should be able to monitor your fleet with comprehensive metrics visibility.
 For advanced configuration and custom metrics implementation, refer to [CUSTOM_METRICS.md](CUSTOM_METRICS.md) for detailed instructions and customization options.
@@ -529,7 +557,7 @@ For advanced configuration and custom metrics implementation, refer to [CUSTOM_M
 ### File Descriptions
 
 - **Dockerfile.al23 / Dockerfile.deb**: Define the base image, install dependencies, copy configuration and scripts, install the OpenTelemetry Collector, and set the entrypoint.
-- **container-credentials.sh**: Provides secure access to AWS credentials from within the container.
+- **container-credentials.sh**: Provides secure access to Amazon Web Services credentials from within the container.
 - **entrypoint-game.sh**: Entrypoint script that starts the game server process.
 - **gamelift-base.yaml**: Base OpenTelemetry Collector configuration with shared components for both deployments.
 - **gamelift-container.yaml**: Container-specific OpenTelemetry collector configuration.
@@ -728,7 +756,7 @@ The Container Overview dashboard helps with the following:
   - Analyze task-level resource usage patterns to optimize fleet sizing and resource allocation.
   - Use top resource consumer tables to identify tasks requiring attention or optimization.
 - *Regional Load Distribution Analysis*
-  - Monitor task performance across different AWS regions using location filtering.
+  - Monitor task performance across different Amazon Web Services regions using location filtering.
   - Identify regional capacity imbalances and scaling opportunities.
 - *Performance Issue Identification*
   - Identify the highest resource-consuming tasks for detailed investigation.

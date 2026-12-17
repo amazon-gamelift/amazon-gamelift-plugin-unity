@@ -1,6 +1,6 @@
 # Amazon GameLift Servers SDK for Unity — Metrics API
 
-The Amazon GameLift Servers SDK Plugin for Unity provides a lightweight metrics system to record server health and gameplay metrics and publish them to AWS GameFleet Servers. These metrics can be visualized in Amazon Managed Grafana or Amazon CloudWatch.
+The Amazon GameLift Servers SDK Plugin for Unity provides a lightweight metrics system to record server health and gameplay metrics and publish them to Amazon GameLift Servers. These metrics can be visualized in Amazon Managed Grafana or Amazon CloudWatch.
 
 ## Integrating GameLift Server Metrics
 
