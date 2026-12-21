@@ -22,7 +22,7 @@
     <PackageReference Include="Serilog.Sinks.File" Version="5.0.0" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="6.34.0" />
     <PackageReference Include="System.IO.Compression.ZipFile" Version="4.3.0" />
-    <PackageReference Include="YamlDotNet" Version="11.2.0" />
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
     <PackageReference Include="Moq" Version="4.16.1" />
     <PackageReference Include="Castle.Core" Version="4.4.0" />
   </ItemGroup>
